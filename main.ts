@@ -13,27 +13,37 @@ function readPrompt(): string {
   ];
   for (const file of candidates) {
     try {
-      if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+      return fs.readFileSync(file, 'utf8');
     } catch {
-      /* try next */
+      // try the next candidate
     }
   }
   return '';
 }
 
-function writeOutput(text: string): void {
-  try {
-    fs.mkdirSync(outputDir, { recursive: true });
-    fs.writeFileSync(path.join(outputDir, 'joke.txt'), text, 'utf8');
-    fs.writeFileSync(path.join(outputDir, 'joke.json'), JSON.stringify({ joke: text }), 'utf8');
-  } catch {
-    /* output dir may be absent in local checks */
+function pickLine(prompt: string): string {
+  const lines = prompt
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  if (lines.length === 0) {
+    return 'The office printer is jammed again, and this time it ate your badge.';
   }
+  return lines.reduce((best, line) => (line.length > best.length ? line : best), lines[0]);
 }
 
-const joke =
-  "You told the new hire the microwave is 'for emergencies only' — you mean the emergency is you needing lunch before the meeting, and the fire alarm is just how you say grace.";
+function main(): void {
+  const prompt = readPrompt();
+  const line = pickLine(prompt);
+  const payload = JSON.stringify({ line }) + '\n';
 
-const prompt = readPrompt();
-if (prompt) writeOutput(prompt);
-writeOutput(joke);
+  try {
+    fs.mkdirSync(outputDir, { recursive: true });
+  } catch {
+    // output dir already exists
+  }
+  fs.writeFileSync(path.join(outputDir, 'line.txt'), payload);
+  fs.writeFileSync(path.join(outputDir, 'line.json'), payload);
+}
+
+main();
