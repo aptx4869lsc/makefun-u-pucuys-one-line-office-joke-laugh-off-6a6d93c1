@@ -14,7 +14,6 @@ The entrypoint creates `/output` and writes the single entry line to
 
 ## Files
 
-- `main.ts` — entrypoint; writes the entry text verbatim.
-- `entry.txt` — the entry line itself.
-- `LICENSE` — MIT.
-- `.makefun/owner.json` — wallet claim file proving repository ownership.
+- `main.ts` — entrypoint
+- `entry.txt` — the entry line
+- `LICENSE` — MIT
