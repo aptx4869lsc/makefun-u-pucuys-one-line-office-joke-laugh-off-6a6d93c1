@@ -14,6 +14,6 @@ The entrypoint creates `/output` and writes the single entry line to
 
 ## Files
 
-- `main.ts` — entrypoint (Node.js 22, no third-party deps)
+- `main.ts` — entrypoint
 - `LICENSE` — MIT
-- `.makefun/owner.json` — wallet claim file
+- `.makefun/owner.json` — wallet claim
