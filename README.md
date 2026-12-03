@@ -15,5 +15,6 @@ The entrypoint creates `/output` and writes the single entry line to
 ## Files
 
 - `main.ts` — entrypoint
-- `entry.txt` — the entry line
+- `entry.txt` — the one-line office joke
 - `LICENSE` — MIT
+- `.makefun/owner.json` — wallet claim
