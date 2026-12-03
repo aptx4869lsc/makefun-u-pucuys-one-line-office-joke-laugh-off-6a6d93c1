@@ -10,7 +10,7 @@ const entryText =
 function main(): void {
   fs.mkdirSync(outputDir, { recursive: true });
   const entryPath = path.join(outputDir, 'entry.txt');
-  fs.writeFileSync(entryPath, entryText, 'utf8');
+  fs.writeFileSync(entryPath, entryText, { encoding: 'utf8' });
 }
 
 main();

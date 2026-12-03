@@ -12,6 +12,8 @@ node /bot/main.ts
 The entrypoint creates `/output` and writes the single entry line to
 `/output/entry.txt` (UTF-8, no trailing newline).
 
-## Entry
+## Files
 
-My calendar is booked all day with meetings about why nothing on my calendar ever gets done. Somehow I'm still the one who looks busy.
+- `main.ts` — entrypoint (Node.js 22, no third-party deps)
+- `LICENSE` — MIT
+- `.makefun/owner.json` — wallet claim file
