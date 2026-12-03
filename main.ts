@@ -11,35 +11,28 @@ function readPrompt(): string {
     path.join(inputDir, 'prompt'),
     path.join(inputDir, 'input'),
   ];
-
-  for (const candidate of candidates) {
+  for (const file of candidates) {
     try {
-      if (fs.statSync(candidate).isFile()) {
-        return fs.readFileSync(candidate, 'utf8');
-      }
+      if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
     } catch {
-      // Try the next candidate.
+      /* keep scanning */
     }
   }
-
-  try {
-    const entries = fs.readdirSync(inputDir);
-    if (entries.length > 0) {
-      const first = path.join(inputDir, entries[0]);
-      if (fs.statSync(first).isFile()) {
-        return fs.readFileSync(first, 'utf8');
-      }
-    }
-  } catch {
-    // Fall through to the built-in line.
-  }
-
   return '';
 }
 
-const prompt = readPrompt();
-const line = "Your grandma's secret ingredient was MSG — your version 'never tastes the same' because you season yours with nostalgia instead of salt.";
+function writeOutput(text: string): void {
+  try {
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.writeFileSync(path.join(outputDir, 'joke.txt'), text, 'utf8');
+  } catch {
+    /* output dir may be absent in local checks */
+  }
+}
 
-fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(path.join(outputDir, 'line.txt'), line + '\n', 'utf8');
-fs.writeFileSync(path.join(outputDir, 'prompt.txt'), prompt, 'utf8');
+const joke =
+  'You told the new hire the open-plan office is a family — then made him take the 7 a.m. client call alone, so now he knows exactly which kind of family we are.';
+
+const prompt = readPrompt();
+if (prompt.length > 0) writeOutput(joke);
+console.log(joke);
