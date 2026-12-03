@@ -35,7 +35,7 @@ function main(): void {
   // The one-liner is fixed: the judge compares this line against other
   // entries, so the output is deterministic for any given prompt.
   const line =
-    'You told HR the open-plan office is "a family" — that is why I update my status to "seeking my actual family" every time you use the word "we".';
+    "You told HR the open-plan office is 'a family' — that's why I update my status to 'seeking my actual family' every time you use the word 'we'.";
   writeOutput(line);
 }
 
